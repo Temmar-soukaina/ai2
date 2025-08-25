@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+.pricing-card {
+    width: 100%;
+    max-width: 300px;
+    margin: 20px auto;
+    background-color: #fff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    padding: 20px;
+    text-align: left;
+    font-family: Arial, sans-serif;
+}
+
+.pricing-card .title {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 0 0 15px 0;
+}
+
+.pricing-card .price {
+    font-size: 18px;
+    color: green;
+    margin: 0 0 15px 0;
+}
+
+.pricing-card .features {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px 0;
+}
+
+.pricing-card .features li {
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.pricing-card .features li:last-child {
+    border-bottom: none;
+}
+
+.pricing-card .btn {
+    background: blue;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 4px;
+    width: 100%;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+.pricing-card .btn:hover {
+    background: darkblue;
+}
+
+@media (max-width: 768px) {
+    .pricing-card {
+        max-width: 100%;
+        margin: 10px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div id="pricing-container">
+    <!-- Cards will be inserted here by JavaScript -->
+</div>
+
+<script>
+function createPricingCard(title, price, features, buttonText = 'Start Trial') {
+    const card = document.createElement('div');
+    card.className = 'pricing-card';
+    
+    const titleElement = document.createElement('h2');
+    titleElement.className = 'title';
+    titleElement.textContent = title;
+    
+    const priceElement = document.createElement('p');
+    priceElement.className = 'price';
+    priceElement.textContent = price;
+    
+    const featuresList = document.createElement('ul');
+    featuresList.className = 'features';
+    
+    features.forEach(feature => {
+        const li = document.createElement('li');
+        li.textContent = feature;
+        featuresList.appendChild(li);
+    });
+    
+    const button = document.createElement('button');
+    button.className = 'btn';
+    button.textContent = buttonText;
+    
+    card.appendChild(titleElement);
+    card.appendChild(priceElement);
+    card.appendChild(featuresList);
+    card.appendChild(button);
+    
+    return card;
+}
+
+// Example usage
+document.addEventListener('DOMContentLoaded', function() {
+    const container = document.getElementById('pricing-container');
+    
+    // Create Basic Plan
+    const basicPlan = createPricingCard(
+        'Basic Plan',
+        '$9.99 /month',
+        ['1 GB Storage', 'Basic Support', 'All Core Features']
+    );
+    container.appendChild(basicPlan);
+    
+    // Create Premium Plan
+    const premiumPlan = createPricingCard(
+        'Premium Plan',
+        '$19.99 /month',
+        ['10 GB Storage', 'Priority Support', 'All Core Features', 'Advanced Analytics'],
+        'Get Started'
+    );
+    container.appendChild(premiumPlan);
+});
+</script>
+
+</body>
+</html>
